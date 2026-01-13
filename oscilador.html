@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora LM555 Astable</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .contenedor {
+      background: #1c1c1c;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      text-align: center;
+      width: 430px;
+    }
+
+    h1 {
+      color: #f1c40f;
+      margin-bottom: 35px;
+      font-size: 30px;
+    }
+
+    label {
+      display: block;
+      margin-top: 22px;
+      font-size: 22px;
+    }
+
+    input, select {
+      margin-top: 12px;
+      padding: 16px;
+      font-size: 22px;
+      border-radius: 12px;
+      border: none;
+    }
+
+    input {
+      width: 140px;
+      text-align: center;
+    }
+
+    select {
+      width: 100px;
+      margin-left: 6px;
+    }
+
+    button {
+      margin-top: 32px;
+      padding: 18px;
+      width: 100%;
+      font-size: 24px;
+      font-weight: bold;
+      background: #f1c40f;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #f39c12;
+    }
+
+    .resultado {
+      margin-top: 30px;
+      font-size: 26px;
+      color: #2ecc71;
+    }
+
+    /* CREDITOS */
+    .creditos {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #f1c40f;
+      opacity: 0.9;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="contenedor">
+    <h1>LM555 Oscilador</h1>
+
+    <label>
+      R1
+      <br>
+      <input type="number" id="r1" value="1.2">
+      <select id="r1Unit">
+        <option value="1">Ω</option>
+        <option value="1000" selected>kΩ</option>
+        <option value="1000000">MΩ</option>
+      </select>
+    </label>
+
+    <label>
+      R2
+      <br>
+      <input type="number" id="r2" value="3.3">
+      <select id="r2Unit">
+        <option value="1">Ω</option>
+        <option value="1000" selected>kΩ</option>
+        <option value="1000000">MΩ</option>
+      </select>
+    </label>
+
+    <label>
+      C
+      <br>
+      <input type="number" id="c" value="10">
+      <select id="cUnit">
+        <option value="0.000000001">nF</option>
+        <option value="0.000001" selected>µF</option>
+        <option value="0.001">mF</option>
+        <option value="1">F</option>
+      </select>
+    </label>
+
+    <button onclick="calcular()">Calcular Frecuencia</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <div class="creditos">
+    Created by ypg_0430
+  </div>
+
+  <script>
+    function calcular() {
+      let R1 = document.getElementById("r1").value * document.getElementById("r1Unit").value;
+      let R2 = document.getElementById("r2").value * document.getElementById("r2Unit").value;
+      let C  = document.getElementById("c").value  * document.getElementById("cUnit").value;
+
+      if (R1 <= 0 || R2 <= 0 || C <= 0) {
+        document.getElementById("resultado").innerText = "Valores inválidos";
+        return;
+      }
+
+      let F = 1.44 / ((R1 + 2 * R2) * C);
+
+      document.getElementById("resultado").innerText =
+        "Frecuencia ≈ " + F.toFixed(2) + " Hz";
+    }
+  </script>
+
+</body>
+</html>
